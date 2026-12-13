@@ -1178,7 +1178,7 @@ ecpps::ir::IR::DeclaratorTypeResult ecpps::ir::IR::ResolveDeclaratorType(
 
           TypeRequest request{};
           request.kind = TypeKind::Compound;
-          request.data = BoundedArrayRequest{.elementType = current, .size = *length};
+          request.data = BoundedArrayRequest{.elementType = current, .size = static_cast<std::size_t>(*length)};
           current = GetTypeContext().Get(request);
      }
 

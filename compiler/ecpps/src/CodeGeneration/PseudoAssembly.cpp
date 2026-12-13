@@ -921,7 +921,7 @@ void ecpps::codegen::ParsingContext::ParseIntNode(const ir::SSAImmNode& node)
      ir::abstract::VirtualRegister virtualIndex{
           this->AllocateVirtual(ssaIndex, width, AllocationDescriptor::Type::Temporary),
      };
-     ir::abstract::VirtualRegister sourceVirtualised{node.Value()};
+     ir::abstract::VirtualRegister sourceVirtualised{static_cast<size_t>(node.Value())};
      ir::abstract::VirtualInstruction instruction{
           .type = ir::abstract::VirtualInstructionType::CopyInteger,
           .operands = {virtualIndex, sourceVirtualised},
